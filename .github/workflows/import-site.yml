@@ -1,0 +1,25 @@
+name: Import website files
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/import-site.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack site
+        run: |
+          curl -fsSL -o site.zip "https://d2ol7oe51mr4n9.cloudfront.net/user_3MTZnFvjkCL177G4s4ZFTQoPxbl/9f9ae03d-4b8d-4765-a7a1-78741cbedc7c.zip"
+          unzip -o site.zip -d .
+          rm site.zip
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Pridanie webu Záhorácke pekárne a cukrárne" || echo "Nothing to commit"
+          git push
